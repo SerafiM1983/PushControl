@@ -14,7 +14,6 @@ import android.widget.CompoundButton;
 
 import com.serafimApp.pushcontrol.databinding.FragmentSetingUserBinding;
 import static com.serafimApp.pushcontrol.Constans.PreferencesConstants.USER_JPEG;
-import static com.serafimApp.pushcontrol.Constans.PreferencesConstants.USER_SBN_SHOV;
 import static com.serafimApp.pushcontrol.Constans.PreferencesConstants.PREF_IS_NOTIFIGATION_ENBLE;
 
 
@@ -33,7 +32,6 @@ public class SetingUserFragment extends Fragment {
 		sPref = requireContext().getSharedPreferences(PREF_IS_NOTIFIGATION_ENBLE, Context.MODE_PRIVATE);
 
 		binding.cbUserJpg.setChecked(sPref.getBoolean(USER_JPEG, false));
-		binding.cbUserSbnClear.setChecked(sPref.getBoolean(USER_SBN_SHOV, false));
 
 		binding.cbUserJpg.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
 			@Override
@@ -44,15 +42,12 @@ public class SetingUserFragment extends Fragment {
 			}
 		});
 
-		binding.cbUserSbnClear.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-			@Override
-			public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
-				sPref.edit()
-						.putBoolean(USER_SBN_SHOV, b)
-						.apply();
-			}
-		});
-
 		return getRoot;
+	}
+
+	@Override
+	public void onDestroyView() {
+		super.onDestroyView();
+		binding = null;
 	}
 }

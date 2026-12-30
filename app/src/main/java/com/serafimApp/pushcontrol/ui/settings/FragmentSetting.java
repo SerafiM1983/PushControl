@@ -1,12 +1,10 @@
 package com.serafimApp.pushcontrol.ui.settings;
 
-import static com.serafimApp.pushcontrol.Constans.PreferencesConstants.PREF_IS_NOTIFIGATION_ENBLE;
-
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.util.Log;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,93 +20,99 @@ import com.serafimApp.pushcontrol.databinding.FragmentSettingsBinding;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 
 public class FragmentSetting extends Fragment {
 
+	private static final String TAG_LOADER = "loader_dialog";
+
 	private FragmentSettingsBinding binding;
+	private DialogAppsLoads progressDialog;
+	private final Handler mainHandler = new Handler(Looper.getMainLooper());
+	private boolean viewDestroyed = false;
 
 	@Nullable
 	@Override
 	public View onCreateView(@NonNull LayoutInflater inflater,
 	                         @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-		// inizialise mwme
-
+		viewDestroyed = false;
 		binding = FragmentSettingsBinding.inflate(inflater, container, false);
-		SharedPreferences sharedPreferences = getContext().getSharedPreferences(PREF_IS_NOTIFIGATION_ENBLE, Context.MODE_PRIVATE);
-
 
 		View root = binding.getRoot();
 		// Настраиваем RecyclerView изначально пустым списком
-		binding.appRecyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+		binding.appRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
 		final List<AppModel> emptyList = new ArrayList<>();
-		final AppsAdapter appsAdapter = new AppsAdapter(getActivity(), emptyList);
+		final AppsAdapter appsAdapter = new AppsAdapter(requireContext(), emptyList);
 		binding.appRecyclerView.setAdapter(appsAdapter);
 
+		// Убираем восстановленный после поворота старый диалог, чтобы не было дублей
+		Fragment existingLoader = getParentFragmentManager().findFragmentByTag(TAG_LOADER);
+		if (existingLoader instanceof DialogAppsLoads) {
+			((DialogAppsLoads) existingLoader).dismissAllowingStateLoss();
+		}
+
 		// 1. Создаем и показываем диалог загрузки
-		final DialogAppsLoads progressDialog = new DialogAppsLoads();
-		progressDialog.setCancelable(false);
-		progressDialog.show(getParentFragmentManager(), "loader_dialog");
+		final DialogAppsLoads loader = new DialogAppsLoads();
+		loader.setCancelable(false);
+		loader.show(getParentFragmentManager(), TAG_LOADER);
+		progressDialog = loader;
+
+		final Context appContext = requireContext().getApplicationContext();
 
 		// 2. Уводим тяжелую операцию в фоновый поток
 		new Thread(new Runnable() {
 			@Override
 			public void run() {
+				List<AppModel> result = null;
 				try {
 					// Предварительный текст
-					progressDialog.dilog_massage("Подготовка списка...");
+					loader.dilog_massage("Подготовка списка...");
 
 					ListPush listPush = new ListPush();
 
-					// Передаем progressDialog внутрь метода!
+					// Передаем loader внутрь метода!
 					// Теперь сам метод ListPush будет двигать прогресс на экране
-					final List<AppModel> fullList = listPush.getAppsWithNotifications(
-							getActivity().getApplicationContext(),
-							progressDialog
-					);
-
-					// Возвращаемся на главный поток для отображения результатов и закрытия окна
-					getActivity().runOnUiThread(new Runnable() {
-						@Override
-						public void run() {
-							// Обновляем адаптер со всеми найденными приложениями
-							AppsAdapter newAdapter = new AppsAdapter(getActivity(), fullList);
-							binding.appRecyclerView.setAdapter(newAdapter);
-							setupSearchView(newAdapter);
-
-							// 3. Закрываем диалог загрузки, так как сканирование полностью завершено
-							if (progressDialog.isAdded()) {
-								progressDialog.dismiss();
-							}
-						}
-					});
-
+					result = listPush.getAppsWithNotifications(appContext, loader);
 				} catch (Exception e) {
 					e.printStackTrace();
-					// Безопасное закрытие в случае сбоя
-					getActivity().runOnUiThread(new Runnable() {
-						@Override
-						public void run() {
-							if (progressDialog.isAdded()) progressDialog.dismiss();
-						}
-					});
 				}
+
+				final List<AppModel> fullList = result;
+				// Возвращаемся на главный поток для отображения результатов и закрытия окна
+				mainHandler.post(new Runnable() {
+					@Override
+					public void run() {
+						if (viewDestroyed || !isAdded() || binding == null) {
+							dismissLoader();
+							return;
+						}
+						if (fullList != null) {
+							AppsAdapter newAdapter = new AppsAdapter(requireContext(), fullList);
+							binding.appRecyclerView.setAdapter(newAdapter);
+							setupSearchView(newAdapter);
+						}
+						dismissLoader();
+					}
+				});
 			}
 		}).start();
 
-
-	/*	// Получаем лист обьектов AppNotificationCheck
-		ListPush listPush = new ListPush();
-
-		List<AppModel> list = listPush.getAppsWithNotifications(getActivity().getApplicationContext());
-
-		binding.appRecyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
-		AppsAdapter appsAdapter = new AppsAdapter(getActivity(), list);
-		binding.appRecyclerView.setAdapter(appsAdapter);*/
-
-
 		return root;
+	}
+
+	private void dismissLoader() {
+		if (progressDialog != null && progressDialog.isAdded()) {
+			progressDialog.dismissAllowingStateLoss();
+		}
+		progressDialog = null;
+	}
+
+	@Override
+	public void onDestroyView() {
+		super.onDestroyView();
+		viewDestroyed = true;
+		dismissLoader();
+		binding = null;
 	}
 
 	private void launchAppPicker() {

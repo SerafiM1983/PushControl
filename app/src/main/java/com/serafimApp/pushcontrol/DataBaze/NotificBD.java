@@ -9,6 +9,7 @@ public class NotificBD {
 	private byte[] image;
 	long id;
 	private String serverId;
+	private String timestamp;
 
 	public NotificBD(String packageName, String text, String title, byte[] image, long id, String serverId) {
 		this.packageName = packageName;
@@ -70,6 +71,14 @@ public class NotificBD {
 	public void setImage(byte[] image) {
 		this.image = image;
 	}
+	public String getTimestamp() {
+		return timestamp;
+	}
+
+	public void setTimestamp(String timestamp) {
+		this.timestamp = timestamp;
+	}
+
 	public String getServerId() {
 		return serverId;
 	}
@@ -87,6 +96,7 @@ public class NotificBD {
 				+ "packageName = " + packageName + "\n"
 				+ "id = " + id + "\n"
 				+ "image = " +/* imgInt */ java.util.Arrays.toString(image) + "\n"
+				+ "timestamp = " + timestamp + "\n"
 				+ "serverId = " + serverId
 		);
 	}

@@ -31,29 +31,4 @@
 
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="5dp">
-        <TextView
-            android:id="@+id/tv_user_sbn_clear"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/user_sbn_clear"
-            android:layout_weight="10"
-            android:layout_gravity="center"
-            android:gravity="center"
-            tools:layout_editor_absoluteX="32dp"
-            tools:layout_editor_absoluteY="43dp" />
-
-        <CheckBox
-            android:id="@+id/cb_user_sbn_clear"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            tools:layout_editor_absoluteX="233dp"
-            tools:layout_editor_absoluteY="22dp" />
-
-    </LinearLayout>
 </LinearLayout>

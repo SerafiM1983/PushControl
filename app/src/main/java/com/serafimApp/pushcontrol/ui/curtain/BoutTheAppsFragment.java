@@ -29,7 +29,6 @@ public class BoutTheAppsFragment extends Fragment {
 	private BoutTheAppBinding binding;
 	private InterstitialAd mInterstitialAd = null;
 	private InterstitialAdLoader mInterstitialAdLoader = null;
-	private final String AD_UNIT_ID = "demo-interstitial-yandex"; // Тестовый ID Яндекса
 
 
 	@Nullable

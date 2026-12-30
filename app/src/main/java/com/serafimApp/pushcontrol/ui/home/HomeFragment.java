@@ -23,7 +23,7 @@ import androidx.core.content.ContextCompat;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
-import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -47,6 +47,7 @@ public class HomeFragment extends Fragment {
 	private NotificationsAdapter adapter;
 	private List<NotificBD> notificationList;
 	private NotificationReceiver notificationReceiver;
+	private DatabaseHelper dbHelper;
 
 
 
@@ -54,9 +55,6 @@ public class HomeFragment extends Fragment {
 
 	public View onCreateView(@NonNull LayoutInflater inflater,
 	                         ViewGroup container, Bundle savedInstanceState) {
-		HomeViewModel homeViewModel =
-				new ViewModelProvider(this).get(HomeViewModel.class);
-
 		MobileAds.initialize(getActivity().getApplicationContext(), () -> {});
 
 
@@ -78,7 +76,7 @@ public class HomeFragment extends Fragment {
 
 		// Настраиваю менеджер компонента списка сообщений
 		binding.rvNotifications.setLayoutManager(new LinearLayoutManager(requireContext()));
-		DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
+		dbHelper = new DatabaseHelper(requireContext());
 
 		// Проверяем пришли ли аргументы из боковой панели
 		if (getArguments() != null && getArguments().containsKey(SELECTED_PACKAGE)) {
@@ -109,6 +107,22 @@ public class HomeFragment extends Fragment {
 				notificationList.add(new NotificBD("com.serafimApp.pushcontrol", "Как только у вас появятся сообщения они будут отображены здесь", "Системное сообщение"));
 			}
 			adapter = new NotificationsAdapter(notificationList, true);
+			adapter.setOnNotificationClickListener(notification -> {
+				if (notification == null || notification.getPackageName() == null
+						|| notification.getPackageName().trim().isEmpty() || getView() == null) {
+					return;
+				}
+				String appName = resolveAppName(notification.getPackageName());
+				Bundle bundle = new Bundle();
+				bundle.putString(SELECTED_PACKAGE, notification.getPackageName());
+				bundle.putString(SELECTED_APP_NAME, appName);
+
+				androidx.navigation.NavOptions navOptions = new androidx.navigation.NavOptions.Builder()
+						.setPopUpTo(R.id.nav_home, true)
+						.setLaunchSingleTop(true)
+						.build();
+				Navigation.findNavController(requireView()).navigate(R.id.nav_home, bundle, navOptions);
+			});
 		}
 
 		binding.rvNotifications.setAdapter(adapter);
@@ -131,12 +145,19 @@ public class HomeFragment extends Fragment {
 
 			@Override
 			public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
-				int position = viewHolder.getAdapterPosition();
+				int position = viewHolder.getBindingAdapterPosition();
+				if (position == RecyclerView.NO_POSITION) {
+					return;
+				}
 				// Берем элемент из адаптера по позиции свайпа
 				NotificBD itemToDelete = adapter.getItemAt(position);
-				// Удаление из БД по ID
-				long idInDatabase = itemToDelete.getId();
-				dbHelper.deleteItem(idInDatabase);
+				if (itemToDelete == null) {
+					return;
+				}
+				// Удаление из БД по ID; служебные/живые элементы с id <= 0 в БД не хранятся
+				if (itemToDelete.getId() > 0 && dbHelper != null) {
+					dbHelper.deleteItem(itemToDelete.getId());
+				}
 				// Удаляю из списка на экране
 				adapter.removeItem(position);
 			}
@@ -253,14 +274,25 @@ public class HomeFragment extends Fragment {
 					adapter.notifyDataSetChanged();
 					return true;
 				} else if (id == R.id.nav_settings) {
-					// ЗДЕСЬ ДОБАВЬТЕ КОД ДЛЯ ПЕРЕХОДА В НАСТРОЙКИ
-					// Пример: Navigation.findNavController(requireView()).navigate(R.id.action_to_settings);
+					if (getView() != null) {
+						Navigation.findNavController(getView()).navigate(R.id.nav_settings);
+					}
 					return true;
 				}
 
 				return false;
 			}
 		}, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
+	}
+
+	private String resolveAppName(String packageName) {
+		try {
+			android.content.pm.PackageManager pm = requireContext().getPackageManager();
+			android.content.pm.ApplicationInfo appInfo = pm.getApplicationInfo(packageName, 0);
+			return pm.getApplicationLabel(appInfo).toString();
+		} catch (android.content.pm.PackageManager.NameNotFoundException e) {
+			return packageName;
+		}
 	}
 
 	@Override
@@ -275,7 +307,7 @@ public class HomeFragment extends Fragment {
 
 		// 3. Регистрируем приёмник в контексте Activity
 		if (getActivity() != null) {
-			getActivity().registerReceiver(notificationReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+			ContextCompat.registerReceiver(getActivity(), notificationReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
 		}
 	}
 
@@ -292,6 +324,13 @@ public class HomeFragment extends Fragment {
 	@Override
 	public void onDestroyView() {
 		super.onDestroyView();
+		if (adapter != null) {
+			adapter.release();
+		}
+		if (dbHelper != null) {
+			dbHelper.close();
+			dbHelper = null;
+		}
 		binding = null;
 	}
 
@@ -311,10 +350,12 @@ public class HomeFragment extends Fragment {
 				String packageName = intent.getStringExtra("package");
 				String title = intent.getStringExtra("title");
 				String text = intent.getStringExtra("text");
-
+				long id = intent.getLongExtra("id", 0);
+				String timestamp = intent.getStringExtra("timestamp");
 
 				// Создаем объект модели для вывода на экран
-				NotificBD newNotif = new NotificBD(packageName, text, title);
+				NotificBD newNotif = new NotificBD(packageName, text, title, null, id);
+				newNotif.setTimestamp(timestamp);
 
 				// Безопасно обновляем RecyclerView в главном потоке
 				if (getActivity() != null) {

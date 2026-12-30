@@ -24,7 +24,12 @@ public abstract class PreferencesConstants {
 
 	// Константы меню настроек
 	public static final String USER_JPEG = "user_jpeg";
-	public static final String USER_SBN_SHOV = "user_sbn_shov";
+	public static final String PREF_HIDE_IN_SHADE_SUFFIX = "_hide_in_shade";
+	public static final int NOTIFICATION_SUMMARY_ID = 999;
+
+	public static String hideInShadeKey(String packageName) {
+		return packageName + PREF_HIDE_IN_SHADE_SUFFIX;
+	}
 
 
 

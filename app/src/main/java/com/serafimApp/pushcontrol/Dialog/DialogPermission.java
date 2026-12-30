@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.DialogFragment;
+import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 import com.serafimApp.pushcontrol.LogCat;
@@ -21,21 +22,39 @@ public class DialogPermission extends DialogFragment {
 		void onActionClick(int buttonId);
 	}
 
+	private static final String TAG = "DialogPermission";
+	private static final String ARG_TEXT = "textResId";
+	private static final String ARG_BTN_OFF = "btnOffResId";
+	private static final String ARG_BTN_OK = "btnOkResId";
+
 	private OnDialogActionListener actionListener; // Переменная хранит текущее действие
-
-	// Переменные для динамического текста
-	private int textResId, btnOffResId, btnOkResId;
-	LogCat logCat = new LogCat(false); // Отключен лог
-
 	private DialogPermissionBinding binding;
+
+	LogCat logCat = new LogCat(false); // Отключен лог
 
 	@Nullable
 	@Override
 	public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+		int textResId = 0;
+		int btnOffResId = 0;
+		int btnOkResId = 0;
+		Bundle args = getArguments();
+		if (args != null) {
+			textResId = args.getInt(ARG_TEXT, 0);
+			btnOffResId = args.getInt(ARG_BTN_OFF, 0);
+			btnOkResId = args.getInt(ARG_BTN_OK, 0);
+		}
+
 		binding = DialogPermissionBinding.inflate(inflater, container, false);
-		binding.titleDialog.setText(ContextCompat.getString(getContext(), textResId));
-		binding.appPermissionOff.setText(ContextCompat.getString(getContext(), btnOffResId));
-		binding.appPermissionOk.setText(ContextCompat.getString(getContext(), btnOkResId));
+		if (textResId != 0) {
+			binding.titleDialog.setText(ContextCompat.getString(requireContext(), textResId));
+		}
+		if (btnOffResId != 0) {
+			binding.appPermissionOff.setText(ContextCompat.getString(requireContext(), btnOffResId));
+		}
+		if (btnOkResId != 0) {
+			binding.appPermissionOk.setText(ContextCompat.getString(requireContext(), btnOkResId));
+		}
 
 		binding.appPermissionOk.setOnClickListener(new View.OnClickListener() {
 			@Override
@@ -60,27 +79,41 @@ public class DialogPermission extends DialogFragment {
 		return binding.getRoot();
 	}
 
-	public void dialogNotificationListenerPermission(FragmentManager fm, OnDialogActionListener listener) {
-		// Проверяем что диалог не добавлен и менеджер не null
-		if (fm != null && !this.isAdded()) {
-			this.actionListener = listener;
-			this.textResId = R.string.permission_loads;
-			this.btnOffResId = R.string.permission_loads_of_notification_listener;
-			this.btnOkResId = R.string.permission_loads_ok_notification_listener;
-			if (fm != null && !this.isAdded()) this.show(fm, "DialogPermission");
-		}
+	@Override
+	public void onDestroyView() {
+		super.onDestroyView();
+		binding = null;
+	}
 
+	private void showDialog(FragmentManager fm, int textResId, int btnOffResId, int btnOkResId,
+	                        OnDialogActionListener listener) {
+		if (fm == null) return;
+		Fragment existing = fm.findFragmentByTag(TAG);
+		if (existing instanceof DialogPermission && existing != this) {
+			((DialogPermission) existing).dismissAllowingStateLoss();
+		}
+		this.actionListener = listener;
+		Bundle args = new Bundle();
+		args.putInt(ARG_TEXT, textResId);
+		args.putInt(ARG_BTN_OFF, btnOffResId);
+		args.putInt(ARG_BTN_OK, btnOkResId);
+		setArguments(args);
+		show(fm, TAG);
+	}
+
+	public void dialogNotificationListenerPermission(FragmentManager fm, OnDialogActionListener listener) {
+		showDialog(fm,
+				R.string.permission_loads,
+				R.string.permission_loads_of_notification_listener,
+				R.string.permission_loads_ok_notification_listener,
+				listener);
 	}
 
 	public void dialogPostNotificationPermission(FragmentManager fm, OnDialogActionListener listener) {
-		// Проверяем что диалог не добавлен и менеджер не null
-		if (fm != null && !this.isAdded()) {
-			this.actionListener = listener;
-			this.textResId = R.string.text_dialog_2;
-			this.btnOffResId = R.string.permission_loads_of_notification_listener;
-			this.btnOkResId = R.string.permission_loads_ok_notification_listener;
-			if (fm != null && !this.isAdded()) this.show(fm, "DialogPermission");
-		}
-
+		showDialog(fm,
+				R.string.text_dialog_2,
+				R.string.permission_loads_of_notification_listener,
+				R.string.permission_loads_ok_notification_listener,
+				listener);
 	}
 }

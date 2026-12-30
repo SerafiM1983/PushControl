@@ -2,6 +2,7 @@ package com.serafimApp.pushcontrol;
 
 import static com.serafimApp.pushcontrol.Constans.PreferencesConstants.*;
 
+import android.app.NotificationManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -16,14 +17,15 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Menu;
 import android.widget.TextView;
 
 import com.google.android.material.navigation.NavigationView;
+import androidx.appcompat.widget.SwitchCompat;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.navigation.NavController;
@@ -34,6 +36,7 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.serafimApp.pushcontrol.Dialog.DialogPermission;
+import com.serafimApp.pushcontrol.utils.PermissionHelper;
 import com.serafimApp.pushcontrol.databinding.ActivityMainBinding;
 
 import java.util.List;
@@ -201,16 +204,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 					String appName = appInfo.loadLabel(pm).toString();
 					try {
 						Drawable icon = pm.getApplicationIcon(appInfo.packageName);
-
-						// Добавляем пункт в шторку
-						MenuItem item = menu.add(R.id.dynamic_apps_croup, itemId, Menu.NONE, appName);
-						item.setIcon(icon);
-
-						// Передаем packageName через константу
-						Intent intent = new Intent();
-						intent.putExtra(PACKAGE_NAME, appInfo.packageName);
-						intent.putExtra(SELECTED_APP_NAME, appName);
-						item.setIntent(intent);
+						addAppMenuItem(menu, itemId, appInfo.packageName, appName, icon, prefs);
 						itemId++;
 					} catch (PackageManager.NameNotFoundException e) {
 						e.printStackTrace();
@@ -226,31 +220,50 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 				ApplicationInfo gmailInfo = pm.getApplicationInfo(gmailPackage, 0);
 				String appName = gmailInfo.loadLabel(pm).toString();
 				Drawable icon = pm.getApplicationIcon(gmailPackage);
-
-				MenuItem item = menu.add(R.id.dynamic_apps_croup, itemId, Menu.NONE, appName);
-				item.setIcon(icon);
-
-				Intent intent = new Intent();
-				intent.putExtra(PACKAGE_NAME, gmailPackage);
-				intent.putExtra(SELECTED_APP_NAME, appName);
-				item.setIntent(intent);
+				addAppMenuItem(menu, itemId, gmailPackage, appName, icon, prefs);
 			} catch (PackageManager.NameNotFoundException e) {
 				e.printStackTrace();
 			}
 		}
 	}
 
+	private void addAppMenuItem(Menu menu, int itemId, String packageName, String appName,
+	                            Drawable icon, SharedPreferences prefs) {
+		MenuItem item = menu.add(R.id.dynamic_apps_croup, itemId, Menu.NONE, appName);
+		item.setIcon(icon);
 
-	@RequiresApi(api = Build.VERSION_CODES.TIRAMISU)
+		// Передаем packageName через константу
+		Intent intent = new Intent();
+		intent.putExtra(PACKAGE_NAME, packageName);
+		intent.putExtra(SELECTED_APP_NAME, appName);
+		item.setIntent(intent);
+
+		// Переключатель «удалять уведомления этого приложения из системной шторки»
+		SwitchCompat hideSwitch = new SwitchCompat(this);
+		hideSwitch.setLayoutParams(new ViewGroup.LayoutParams(
+				ViewGroup.LayoutParams.WRAP_CONTENT,
+				ViewGroup.LayoutParams.WRAP_CONTENT));
+		hideSwitch.setChecked(prefs.getBoolean(hideInShadeKey(packageName), false));
+		hideSwitch.setContentDescription(getString(R.string.user_sbn_clear));
+		hideSwitch.setOnCheckedChangeListener((buttonView, isChecked) ->
+				prefs.edit().putBoolean(hideInShadeKey(packageName), isChecked).apply());
+		item.setActionView(hideSwitch);
+	}
+
 	@Override
 	protected void onResume() {
 		super.onResume();
+		// Убираем сводное уведомление PushControl, когда пользователь открыл приложение
+		NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+		if (notificationManager != null) {
+			notificationManager.cancel(NOTIFICATION_SUMMARY_ID);
+		}
 		// Проверяем, что ресивер создан и ЕЩЕ НЕ зарегистрирован
 		if (notificationReceiver != null && !isReceiverRegistered) {
 			IntentFilter filter = new IntentFilter("NOTIFICATION_RECEIVED");
 
 			// Регистрируем приемник
-			registerReceiver(notificationReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+			ContextCompat.registerReceiver(this, notificationReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
 			isReceiverRegistered = true; // Поднимаем флаг
 		}
 	}
@@ -328,18 +341,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 	}
 
 	private boolean isNotificationListenerEnabled() {
-		String enabledListeners = Settings.Secure.getString(
-				getContentResolver(),
-				"enabled_notification_listeners"
-		);
-		String packageName = getPackageName();
-		return enabledListeners!= null && enabledListeners.contains(packageName);
-	}
-
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		getMenuInflater().inflate(R.menu.main, menu);
-		return true;
+		return PermissionHelper.isNotificationListenerEnabled(this);
 	}
 
 	@Override

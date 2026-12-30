@@ -21,18 +21,16 @@
     <string name="text_dialog_1">"This application requires permissions to function properly."</string>
     <string name="bout_the_apps">ⓘ  About the app</string>
     <string name="bout_the_apps_text">📱 <b>PushControl — Notification Control</b>\n\n
-        <b>Version:</b> 1.2 \n\n
+        <b>Version:</b> 1.2.0 \n\n
         <b>Developer: Nokolay Datchenko</b>\n\n
             About the app: Notification Control is your personal tool for flexible management, filtering, and organizing
         your notification shade. The app was created to free you from spam, intrusive ads, and to ensure you don\'t
         miss truly important messages from the apps you need. \n\n
         🔒 <b>Security and Permissions:</b>\n\n
-            To ensure full and stable operation on modern Android versions, the app requires two key permissions:\n
-            — Access to the list of apps (QUERY_ALL_PACKAGES): This permission is required solely to display a list
-            of apps installed on your tablet/phone. This allows you to manually select which apps you want to manage &amp;amp;
-            which ones to leave unchanged.\n
+            To ensure full and stable operation on modern Android versions, the app requires a key permission:\n
             — Sending notifications (POST_NOTIFICATIONS): Required to display important system summaries, background monitoring service
-        alerts, and neatly organized notifications instead of cluttered notifications in the notification shade.\n\n
+        alerts, and neatly organized notifications instead of cluttered notifications in the notification shade.\n
+            The list of apps for selection is built from apps that have a launcher icon; no access to the full list of packages is requested.\n\n
         🛡️ <b>Data Privacy</b>\n\n
         We value your privacy. The app does not collect, save, or transmit data about your installed packages or notification texts
         to third-party servers. All processing, filtering, and analysis of push notifications occurs strictly locally on your device
@@ -45,5 +43,10 @@
     <string name="settings_user_bottom">⚙Settings App</string>
     <string name="user_jpg_save">Saving images</string>
     <string name="user_sbn_clear">Delete messages from the notification shade</string>
+
+    <string name="notification_channel_name">PushControl alerts</string>
+    <string name="notification_channel_description">Notifications about captured messages</string>
+    <string name="notification_summary_title">PushControl</string>
+    <string name="notification_summary_text">You have unread notifications</string>
 
 </resources>

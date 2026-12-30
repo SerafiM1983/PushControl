@@ -19,7 +19,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 	LogCat logCat = new LogCat(false); // Отключен лог
 	// Настройки базы данных
 	private static final String DATABASE_NAME = "notifications.db";
-	private static final int DATABASE_VERSION = 1;
+	private static final int DATABASE_VERSION = 2;
 	private final Context context;
 
 	// Названия таблицы и столбцов
@@ -31,6 +31,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 	public static final String COLUMN_TIMESTAMP = "timestamp";
 	public static final String COLUMN_IMAGE = "notification_image";
 	public static final String COLUMN_SERVER_ID = "server_id";
+	private static final String[] LIST_COLUMNS = {
+			COLUMN_ID, COLUMN_PACKAGE, COLUMN_TITLE, COLUMN_TEXT, COLUMN_TIMESTAMP
+	};
 
 	// SQL-запрос для создания таблицы
 	private static final String TABLE_CREATE =
@@ -48,7 +51,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
 	public DatabaseHelper(Context context) {
 		super(context, DATABASE_NAME, null, DATABASE_VERSION);
-		this.context = context;
+		Context appContext = context.getApplicationContext();
+		this.context = appContext != null ? appContext : context;
 	}
 	@Override
 	public void onCreate(SQLiteDatabase db) {
@@ -60,63 +64,92 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
 	@Override
 	public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-		// Проверяем: если старая версия была 1, а новая стала 2 (или выше)
 		if (oldVersion < 2) {
+			addColumnIfMissing(db, COLUMN_SERVER_ID, "TEXT");
+			addColumnIfMissing(db, COLUMN_IMAGE, "BLOB");
 			try {
-				// Безопасно добавляем новую колонку COLUMN_IMAGE с типом BLOB
-				// У старых записей в этой колонке автоматически появится значение NULL
-				db.execSQL("ALTER TABLE " + TABLE_NAME + " ADD COLUMN " + COLUMN_IMAGE + " BLOB;");
+				db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_notifications_unique ON " + TABLE_NAME +
+						" (" + COLUMN_PACKAGE + ", " + COLUMN_SERVER_ID + ", " + COLUMN_TEXT + ");");
 			} catch (Exception e) {
-				// Если что-то пошло не так, пишем в лог, чтобы приложение не упало
-				logCat.logShow(DATABASE_HELPER,  "Ошибка при добавлении колонки картинок: " + e.getMessage());
+				logCat.logShow(DATABASE_HELPER, "Ошибка при создании уникального индекса: " + e.getMessage());
 			}
 		}
+	}
 
-		// Если в будущем (в версии 3, 4 и т.д.) потребуется добавить ещё колонки,
-		// вы просто допишете сюда новые блоки if (oldVersion < 3) и т.д.
+	private void addColumnIfMissing(SQLiteDatabase db, String columnName, String columnType) {
+		boolean exists = false;
+		Cursor cursor = null;
+		try {
+			cursor = db.rawQuery("PRAGMA table_info(" + TABLE_NAME + ")", null);
+			int nameIdx = cursor.getColumnIndex("name");
+			while (nameIdx >= 0 && cursor.moveToNext()) {
+				if (columnName.equals(cursor.getString(nameIdx))) {
+					exists = true;
+					break;
+				}
+			}
+		} catch (Exception e) {
+			logCat.logShow(DATABASE_HELPER, "Ошибка чтения схемы БД: " + e.getMessage());
+		} finally {
+			if (cursor != null) cursor.close();
+		}
+		if (!exists) {
+			try {
+				db.execSQL("ALTER TABLE " + TABLE_NAME + " ADD COLUMN " + columnName + " " + columnType + ";");
+			} catch (Exception e) {
+				logCat.logShow(DATABASE_HELPER, "Ошибка добавления колонки " + columnName + ": " + e.getMessage());
+			}
+		}
 	}
 
 
 	/**
 	 * Метод для сохранения уведомления в базу данных
 	 */
-	public boolean insertNotification(NotificBD push) {
-		// Открываем базу данных для записи
+	/**
+	 * Сохраняет уведомление в базу данных.
+	 * @return ID новой строки (> 0) при вставке; 0 при дубле (картинка/заголовок обновлены);
+	 *         -1 при ошибке.
+	 */
+	public long insertNotification(NotificBD push) {
 		SQLiteDatabase db = this.getWritableDatabase();
 		ContentValues values = new ContentValues();
 
-		// Заполняем поля данными
 		values.put(COLUMN_PACKAGE, push.getPackageName());
-		values.put(COLUMN_SERVER_ID, push.getServerId()); // Записываем серверный ID
+		values.put(COLUMN_SERVER_ID, push.getServerId());
 		values.put(COLUMN_TITLE, push.getTitle());
 		values.put(COLUMN_TEXT, push.getText());
-		values.put(COLUMN_IMAGE,push.getImage());
+		values.put(COLUMN_IMAGE, push.getImage());
 
-		// Вставляем строку в таблицу
 		long newRowId = db.insertWithOnConflict(TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_IGNORE);
-		if (newRowId == -1) {
-			logCat.logShow(DATABASE_HELPER,  "Ошибка при сохранении уведомления в SQLite");
-		} else {
-			logCat.logShow(DATABASE_HELPER,  "Уведомление успешно сохранено в SQLite. ID строки: " + newRowId);
-			return true;
+		if (newRowId != -1) {
+			logCat.logShow(DATABASE_HELPER, "Уведомление успешно сохранено в SQLite. ID строки: " + newRowId);
+			return newRowId;
 		}
-		return false;
-	}
 
-	public void logAllNotifications() {
-		SQLiteDatabase db = this.getReadableDatabase();
-		Cursor cursor = db.query(TABLE_NAME, null, null, null, null, null, COLUMN_ID + " DESC");
-
-		if (cursor.moveToFirst()) {
-			do {
-				int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ID));
-				String pkg = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_PACKAGE));
-				String title = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TITLE));
-				String text = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TEXT));
-				String time = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TIMESTAMP));
-			} while (cursor.moveToNext());
+		// Дубль по UNIQUE(package_name, server_id, text): обновляем картинку и заголовок
+		// (иконка/вложение могло догрузиться позже).
+		ContentValues updateValues = new ContentValues();
+		if (push.getTitle() != null) {
+			updateValues.put(COLUMN_TITLE, push.getTitle());
 		}
-		cursor.close();
+		if (push.getImage() != null) {
+			updateValues.put(COLUMN_IMAGE, push.getImage());
+		}
+		if (updateValues.size() > 0) {
+			int updated = db.update(
+					TABLE_NAME,
+					updateValues,
+					COLUMN_PACKAGE + " = ? AND " + COLUMN_SERVER_ID + " = ? AND " + COLUMN_TEXT + " = ?",
+					new String[]{push.getPackageName(), push.getServerId(), push.getText()}
+			);
+			if (updated > 0) {
+				return 0;
+			}
+		}
+
+		logCat.logShow(DATABASE_HELPER, "Ошибка при сохранении уведомления в SQLite");
+		return -1;
 	}
 
 	/**
@@ -127,9 +160,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 		SQLiteDatabase db = this.getReadableDatabase();
 
 		// Запрос с условием WHERE по имени пакета. Сортировка от новых к старым.
+		// Картинки не читаем здесь: они подгружаются лениво через getNotificationImage(id).
 		Cursor cursor = db.query(
 				TABLE_NAME,
-				null,
+				LIST_COLUMNS,
 				COLUMN_PACKAGE + " = ?",
 				new String[]{packageName},
 				null, null,
@@ -142,18 +176,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 			int titleIdx = cursor.getColumnIndexOrThrow(COLUMN_TITLE);
 			int textIdx = cursor.getColumnIndexOrThrow(COLUMN_TEXT);
 			int idIdx = cursor.getColumnIndexOrThrow(COLUMN_ID);
-			int imgIdx = cursor.getColumnIndexOrThrow(COLUMN_IMAGE);
+			int timestampIdx = cursor.getColumnIndexOrThrow(COLUMN_TIMESTAMP);
 			if (cursor.moveToFirst()) {
 				do {
 					String pkg = cursor.getString(pkgIdx);
 					String title = cursor.getString(titleIdx);
 					String text = cursor.getString(textIdx);
 					Long id = cursor.getLong(idIdx);
-
-					// Чтение байтов картинки
-					byte[] image = cursor.getBlob(imgIdx);
-
-					list.add(new NotificBD(pkg, text, title, image, id));
+					NotificBD notification = new NotificBD(pkg, text, title, null, id);
+					notification.setTimestamp(cursor.getString(timestampIdx));
+					list.add(notification);
 				} while (cursor.moveToNext());
 			}
 			cursor.close();
@@ -168,20 +200,47 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 		List<NotificBD> list = new ArrayList<>();
 		SQLiteDatabase db = this.getReadableDatabase();
 
-		Cursor cursor = db.query(TABLE_NAME, null, null, null, null, null, COLUMN_ID + " DESC");
+		// Картинки не читаем: для общей ленты они не отображаются,
+		// а для чата подгружаются лениво через getNotificationImage(id).
+		Cursor cursor = db.query(TABLE_NAME, LIST_COLUMNS, null, null, null, null, COLUMN_ID + " DESC");
 
 		if (cursor.moveToFirst()) {
+			int pkgIdx = cursor.getColumnIndexOrThrow(COLUMN_PACKAGE);
+			int titleIdx = cursor.getColumnIndexOrThrow(COLUMN_TITLE);
+			int textIdx = cursor.getColumnIndexOrThrow(COLUMN_TEXT);
+			int idIdx = cursor.getColumnIndexOrThrow(COLUMN_ID);
+			int timestampIdx = cursor.getColumnIndexOrThrow(COLUMN_TIMESTAMP);
 			do {
-				String pkg = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_PACKAGE));
-				String title = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TITLE));
-				String text = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TEXT));
-				Long id = cursor.getLong(cursor.getColumnIndexOrThrow(COLUMN_ID));
-				byte[] image = cursor.getBlob(cursor.getColumnIndexOrThrow(COLUMN_IMAGE));
-				list.add(new NotificBD(pkg, text, title, image, id));
+				String pkg = cursor.getString(pkgIdx);
+				String title = cursor.getString(titleIdx);
+				String text = cursor.getString(textIdx);
+				Long id = cursor.getLong(idIdx);
+				NotificBD notification = new NotificBD(pkg, text, title, null, id);
+				notification.setTimestamp(cursor.getString(timestampIdx));
+				list.add(notification);
 			} while (cursor.moveToNext());
 		}
 		cursor.close();
 		return list;
+	}
+
+	public byte[] getNotificationImage(long id) {
+		SQLiteDatabase db = this.getReadableDatabase();
+		Cursor cursor = db.query(
+				TABLE_NAME,
+				new String[]{COLUMN_IMAGE},
+				COLUMN_ID + " = ?",
+				new String[]{String.valueOf(id)},
+				null, null, null
+		);
+		try {
+			if (cursor != null && cursor.moveToFirst()) {
+				return cursor.getBlob(0);
+			}
+			return null;
+		} finally {
+			if (cursor != null) cursor.close();
+		}
 	}
 
 	/**
@@ -195,12 +254,24 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 		currentCount++; // Увеличиваем на 1
 		// 2. Проверяем, набралось ли 50 удалений
 		if (currentCount >= 50) {
-			// Набралось! Запускаем сжатие в фоновом потоке
+			// Набралось! Запускаем сжатие в фоновом потоке на отдельном соединении,
+			// чтобы не использовать общий SQLiteDatabase из других потоков.
+			final Context appContext = context;
 			new Thread(() -> {
+				SQLiteDatabase vacuumDb = null;
 				try {
-					db.execSQL("VACUUM");
+					vacuumDb = SQLiteDatabase.openDatabase(
+							appContext.getDatabasePath(DATABASE_NAME).getPath(),
+							null,
+							SQLiteDatabase.OPEN_READWRITE
+					);
+					vacuumDb.execSQL("VACUUM");
 				} catch (Exception e) {
-					logCat.logShow(DATABASE_HELPER,  "Ошибка VACUUM = " + e);
+					logCat.logShow(DATABASE_HELPER, "Ошибка VACUUM = " + e);
+				} finally {
+					if (vacuumDb != null) {
+						vacuumDb.close();
+					}
 				}
 			}).start();
 			// Сбрасываем счетчик в 0
@@ -215,13 +286,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 	public void clearAllNotifications() {
 		SQLiteDatabase db = this.getWritableDatabase();
 		db.delete(TABLE_NAME, null, null);
-		db.close();
 	}
 
 	// Удалить уведомления только конкретного приложения
 	public void clearNotificationsByPackage(String packageName) {
 		SQLiteDatabase db = this.getWritableDatabase();
 		db.delete(TABLE_NAME,  COLUMN_PACKAGE + " = ?", new String[]{packageName});
-		db.close();
 	}
 }

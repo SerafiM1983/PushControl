@@ -1,0 +1,10 @@
+{
+  "name": "my-app",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "agent": "OPENCODE_CONFIG=./opencode.json opencode web --hostname 0.0.0.0 --port 3000"
+  }
+}
+
