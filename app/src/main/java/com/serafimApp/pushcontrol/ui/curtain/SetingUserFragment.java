@@ -13,8 +13,10 @@ import android.view.ViewGroup;
 import android.widget.CompoundButton;
 
 import com.serafimApp.pushcontrol.databinding.FragmentSetingUserBinding;
+import com.serafimApp.pushcontrol.utils.ErrorReporter;
 import static com.serafimApp.pushcontrol.Constans.PreferencesConstants.USER_JPEG;
 import static com.serafimApp.pushcontrol.Constans.PreferencesConstants.PREF_IS_NOTIFIGATION_ENBLE;
+import static com.serafimApp.pushcontrol.Constans.PreferencesConstants.PREF_SEND_ERROR_REPORTS;
 
 
 
@@ -39,6 +41,19 @@ public class SetingUserFragment extends Fragment {
 				sPref.edit()
 						.putBoolean(USER_JPEG, b)
 						.apply();
+			}
+		});
+
+		binding.cbSendErrorReports.setChecked(sPref.getBoolean(PREF_SEND_ERROR_REPORTS, true));
+		binding.cbSendErrorReports.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+			@Override
+			public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
+				sPref.edit()
+						.putBoolean(PREF_SEND_ERROR_REPORTS, b)
+						.apply();
+				if (!b) {
+					ErrorReporter.clearPending(requireContext());
+				}
 			}
 		});
 

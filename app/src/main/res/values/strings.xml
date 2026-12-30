@@ -33,21 +33,23 @@
         alerts, and neatly organized notifications instead of cluttered notifications in the notification shade.\n
             The list of apps for selection is built from apps that have a launcher icon; no access to the full list of packages is requested.\n\n
         🛡️ <b>Data Privacy</b>\n\n
-        We value your privacy. The app does not collect, save, or transmit data about your installed packages or notification texts
+        We value your privacy. The app does not transmit the texts of your notifications or the list of installed apps
         to third-party servers. All processing, filtering, and analysis of push notifications occurs strictly locally on your device
-        (in a secure SQLite database).\n\n
+        (in a secure SQLite database). Crash reports (error stack trace, app version, device model, and Android version) may be sent
+        to the developer\'s server to improve stability. You can disable crash reports in Settings.\n\n
         ⓘ <b>Feedback</b>\n\n
         If you have any questions, suggestions for improving the interface, or if you find a bug, please contact us through the app
         store or by emailing the developer\'s support team.</string>
 
     <string name="support">Support the developer</string>
     <string name="whats_new_title">What\'s new</string>
-    <string name="whats_new_text">Version 1.2.0:\n• Notification arrival time is now displayed\n• Notification search added\n• Feed pagination and automatic cleanup of old notifications\n• Images are stored as files instead of the database\n• Per-app \"hide from notification shade\" switches\n• Crash and stability fixes</string>
+    <string name="whats_new_text">Version 1.2.0:\n• Notification arrival time is now displayed\n• Notification search added\n• Feed pagination and automatic cleanup of old notifications\n• Images are stored as files instead of the database\n• Per-app \"hide from notification shade\" switches\n• Optional crash reports to improve stability\n• Crash and stability fixes</string>
     <string name="contact_title">Contact the developer</string>
     <string name="contact_email">nsk-54ru@mail.ru</string>
     <string name="no_email_app">No email app found</string>
     <string name="settings_user_bottom">⚙Settings App</string>
     <string name="user_jpg_save">Saving images</string>
+    <string name="send_error_reports">Send crash reports</string>
     <string name="user_sbn_clear">Delete messages from the notification shade</string>
 
     <string name="notification_channel_name">PushControl alerts</string>

@@ -24,6 +24,7 @@ public abstract class PreferencesConstants {
 
 	// Константы меню настроек
 	public static final String USER_JPEG = "user_jpeg";
+	public static final String PREF_SEND_ERROR_REPORTS = "send_error_reports";
 	public static final String PREF_HIDE_IN_SHADE_SUFFIX = "_hide_in_shade";
 	public static final int NOTIFICATION_SUMMARY_ID = 999;
 
