@@ -1,5 +1,8 @@
 package com.serafimApp.pushcontrol.ui.curtain;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -57,6 +60,15 @@ public class BoutTheAppsFragment extends Fragment {
 
 		// 3. Запускаем фоновую загрузку первого баннера
 		loadInterstitialAd();
+
+		binding.tvContactEmail.setOnClickListener(v -> {
+			Intent emailIntent = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + getString(R.string.contact_email)));
+			try {
+				startActivity(emailIntent);
+			} catch (ActivityNotFoundException e) {
+				Toast.makeText(requireContext(), R.string.no_email_app, Toast.LENGTH_SHORT).show();
+			}
+		});
 
 		// 4. Обработчик кнопки поддержки разработчика
 		binding.btnSupport.setOnClickListener(new View.OnClickListener() {

@@ -12,6 +12,7 @@
     <string name="settings_app">Selection of programs</string>
     <string name="clear_chat">Clear chat</string>
     <string name="clear_all">Clear all</string>
+    <string name="search_notifications">Search notifications</string>
     <string name="permission_loads_ok_notification_listener">Ok</string>
 
     <string name="text_dialog_2">"Permission is not granted, please try to enable it.
@@ -40,6 +41,11 @@
         store or by emailing the developer\'s support team.</string>
 
     <string name="support">Support the developer</string>
+    <string name="whats_new_title">What\'s new</string>
+    <string name="whats_new_text">Version 1.2.0:\n• Notification arrival time is now displayed\n• Notification search added\n• Feed pagination and automatic cleanup of old notifications\n• Images are stored as files instead of the database\n• Per-app \"hide from notification shade\" switches\n• Crash and stability fixes</string>
+    <string name="contact_title">Contact the developer</string>
+    <string name="contact_email">nsk-54ru@mail.ru</string>
+    <string name="no_email_app">No email app found</string>
     <string name="settings_user_bottom">⚙Settings App</string>
     <string name="user_jpg_save">Saving images</string>
     <string name="user_sbn_clear">Delete messages from the notification shade</string>

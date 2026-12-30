@@ -35,6 +35,7 @@ import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.serafimApp.pushcontrol.DataBaze.DatabaseHelper;
 import com.serafimApp.pushcontrol.Dialog.DialogPermission;
 import com.serafimApp.pushcontrol.utils.PermissionHelper;
 import com.serafimApp.pushcontrol.databinding.ActivityMainBinding;
@@ -381,5 +382,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 		super.onStart();
 		// Проверка доступа к уведомлениям
 		checkNotificationListenerPermission();
+		DatabaseHelper.scheduleVacuumIfDue(getApplicationContext());
 	}
 }

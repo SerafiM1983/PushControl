@@ -19,6 +19,7 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.SearchView;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
@@ -39,15 +40,26 @@ import com.yandex.mobile.ads.common.AdRequest;
 import com.yandex.mobile.ads.common.MobileAds;
 import static com.serafimApp.pushcontrol.Constans.PreferencesConstants.ID_1;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class HomeFragment extends Fragment {
+	private static final int PAGE_SIZE = 50;
+	private static final String WELCOME_PACKAGE = "com.serafimApp.pushcontrol";
+	private static final String WELCOME_TEXT = "Как только у вас появятся сообщения они будут отображены здесь";
+	private static final String WELCOME_TITLE = "Системное сообщение";
+
 	LogCat logCat = new LogCat(false); // Отключены уведомления
 	private boolean isGeneralFeed = false;
 	private NotificationsAdapter adapter;
 	private List<NotificBD> notificationList;
 	private NotificationReceiver notificationReceiver;
 	private DatabaseHelper dbHelper;
+	private String selectedPackage;
+	private String currentSearchQuery = "";
+	private int dbItemCount = 0;
+	private boolean isLoadingMore = false;
+	private boolean hasMore = true;
 
 
 
@@ -55,19 +67,24 @@ public class HomeFragment extends Fragment {
 
 	public View onCreateView(@NonNull LayoutInflater inflater,
 	                         ViewGroup container, Bundle savedInstanceState) {
-		MobileAds.initialize(getActivity().getApplicationContext(), () -> {});
-
-
 		binding = FragmentHomeBinding.inflate(inflater, container, false);
+		final Context appContext = requireContext().getApplicationContext();
 
-		// Яндекс баннер
-		binding.banner.setAdUnitId(ID_1);
-		binding.banner.setAdSize(BannerAdSize.stickySize(getActivity().getApplicationContext(), 320));
-		AdRequest adRequest = new AdRequest.Builder().build();
-		binding.banner.loadAd(adRequest);
-		View root = binding.getRoot();
-
-		return root;
+		// Яндекс баннер: загружаем только после завершения инициализации SDK
+		MobileAds.initialize(appContext, () -> {
+			if (getActivity() == null) {
+				return;
+			}
+			getActivity().runOnUiThread(() -> {
+				if (binding == null) {
+					return;
+				}
+				binding.banner.setAdUnitId(ID_1);
+				binding.banner.setAdSize(BannerAdSize.stickySize(appContext, 320));
+				binding.banner.loadAd(new AdRequest.Builder().build());
+			});
+		});
+		return binding.getRoot();
 	}
 
 	@Override
@@ -77,11 +94,13 @@ public class HomeFragment extends Fragment {
 		// Настраиваю менеджер компонента списка сообщений
 		binding.rvNotifications.setLayoutManager(new LinearLayoutManager(requireContext()));
 		dbHelper = new DatabaseHelper(requireContext());
+		notificationList = new ArrayList<>();
 
 		// Проверяем пришли ли аргументы из боковой панели
 		if (getArguments() != null && getArguments().containsKey(SELECTED_PACKAGE)) {
-			String pascageName = getArguments().getString(SELECTED_PACKAGE);
+			selectedPackage = getArguments().getString(SELECTED_PACKAGE);
 			String appNameTitle = getArguments().getString(SELECTED_APP_NAME);
+			isGeneralFeed = true;
 
 			// УСТАНАВЛИВАЕМ НАЗВАНИЕ ПРОГРАММЫ
 			if (requireActivity().getActionBar() != null) {
@@ -90,22 +109,16 @@ public class HomeFragment extends Fragment {
 				((androidx.appcompat.app.AppCompatActivity) requireActivity()).getSupportActionBar().setTitle(appNameTitle);
 			}
 
-			// Загружаем пуши только для кликнутой программы
-			notificationList = dbHelper.getNotificationsByPackage(pascageName);
 			adapter = new NotificationsAdapter(notificationList, false);
 		} else {
-			// ЕСЛИ АРГУМЕНТОВ НЕТ — СТАВИМ ЗАГЛОВОК «ОБЩАЯ ЛЕНТА»
+			selectedPackage = null;
+			// ЕСЛИ АРГУМЕНТОВ НЕТ — СТАВИМ ЗАГОЛОВОК «ОБЩАЯ ЛЕНТА»
 			// Если открыли приложение просто так - вернуть стандартный заголовок общей ленты
 			if (((androidx.appcompat.app.AppCompatActivity) requireActivity()).getSupportActionBar() != null) {
 				((androidx.appcompat.app.AppCompatActivity) requireActivity()).getSupportActionBar().setTitle(
 						ContextCompat.getString(getContext(), R.string.general_feed));
 			}
 
-			// Если открыли приложение просто так - показать общую ленту
-			notificationList = dbHelper.getAllNotifications();
-			if (notificationList.size() == 0) {
-				notificationList.add(new NotificBD("com.serafimApp.pushcontrol", "Как только у вас появятся сообщения они будут отображены здесь", "Системное сообщение"));
-			}
 			adapter = new NotificationsAdapter(notificationList, true);
 			adapter.setOnNotificationClickListener(notification -> {
 				if (notification == null || notification.getPackageName() == null
@@ -126,6 +139,38 @@ public class HomeFragment extends Fragment {
 		}
 
 		binding.rvNotifications.setAdapter(adapter);
+		binding.notificationsSearchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+			@Override
+			public boolean onQueryTextSubmit(String query) {
+				return true;
+			}
+
+			@Override
+			public boolean onQueryTextChange(String newText) {
+				currentSearchQuery = newText == null ? "" : newText.trim();
+				loadFirstPage();
+				return true;
+			}
+		});
+		binding.rvNotifications.addOnScrollListener(new RecyclerView.OnScrollListener() {
+			@Override
+			public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+				super.onScrolled(recyclerView, dx, dy);
+				if (dy <= 0 || isLoadingMore || !hasMore) {
+					return;
+				}
+				RecyclerView.LayoutManager layoutManager = recyclerView.getLayoutManager();
+				if (!(layoutManager instanceof LinearLayoutManager)) {
+					return;
+				}
+				int lastVisible = ((LinearLayoutManager) layoutManager).findLastVisibleItemPosition();
+				int total = adapter == null ? 0 : adapter.getItemCount();
+				if (total > 0 && lastVisible >= total - 5) {
+					loadNextPage();
+				}
+			}
+		});
+		loadFirstPage();
 		// Создаем стандартный вертикальный разделитель
 		DividerItemDecoration dividerItemDecoration = new DividerItemDecoration(
 				requireContext(),
@@ -155,8 +200,11 @@ public class HomeFragment extends Fragment {
 					return;
 				}
 				// Удаление из БД по ID; служебные/живые элементы с id <= 0 в БД не хранятся
-				if (itemToDelete.getId() > 0 && dbHelper != null) {
-					dbHelper.deleteItem(itemToDelete.getId());
+				if (itemToDelete.getId() > 0) {
+					if (dbHelper != null) {
+						dbHelper.deleteItem(itemToDelete.getId());
+					}
+					dbItemCount = Math.max(0, dbItemCount - 1);
 				}
 				// Удаляю из списка на экране
 				adapter.removeItem(position);
@@ -261,17 +309,18 @@ public class HomeFragment extends Fragment {
 				if (id == R.id.action_clear_chat) {
 					if (getArguments() != null) {
 						String pascageName = getArguments().getString(SELECTED_PACKAGE);
-						dbHelper.clearNotificationsByPackage(pascageName);
-
-						notificationList.clear();
-						adapter.notifyDataSetChanged();
+						if (dbHelper != null) {
+							dbHelper.clearNotificationsByPackage(pascageName);
+						}
+						loadFirstPage();
 					}
 					return true;
 
 				} else if (id == R.id.action_clear_all) {
-					dbHelper.clearAllNotifications();
-					notificationList.clear();
-					adapter.notifyDataSetChanged();
+					if (dbHelper != null) {
+						dbHelper.clearAllNotifications();
+					}
+					loadFirstPage();
 					return true;
 				} else if (id == R.id.nav_settings) {
 					if (getView() != null) {
@@ -283,6 +332,56 @@ public class HomeFragment extends Fragment {
 				return false;
 			}
 		}, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
+	}
+
+	private List<NotificBD> fetchPage(String query, int offset) {
+		if (dbHelper == null) {
+			return new ArrayList<>();
+		}
+		String normalizedQuery = query == null ? "" : query.trim();
+		if (!normalizedQuery.isEmpty()) {
+			return dbHelper.searchNotifications(normalizedQuery, selectedPackage, PAGE_SIZE, offset);
+		}
+		if (selectedPackage != null) {
+			return dbHelper.getNotificationsByPackage(selectedPackage, PAGE_SIZE, offset);
+		}
+		return dbHelper.getAllNotifications(PAGE_SIZE, offset);
+	}
+
+	private void loadFirstPage() {
+		if (binding == null || dbHelper == null || adapter == null || notificationList == null) {
+			return;
+		}
+		List<NotificBD> page = fetchPage(currentSearchQuery, 0);
+		notificationList.clear();
+		notificationList.addAll(page);
+		dbItemCount = page.size();
+		hasMore = page.size() == PAGE_SIZE;
+		isLoadingMore = false;
+		if (selectedPackage == null && currentSearchQuery.isEmpty() && notificationList.isEmpty()) {
+			notificationList.add(new NotificBD(WELCOME_PACKAGE, WELCOME_TEXT, WELCOME_TITLE));
+		}
+		adapter.notifyDataSetChanged();
+		binding.rvNotifications.scrollToPosition(0);
+	}
+
+	private void loadNextPage() {
+		if (isLoadingMore || !hasMore || dbHelper == null || adapter == null || notificationList == null) {
+			return;
+		}
+		isLoadingMore = true;
+		List<NotificBD> nextPage = fetchPage(currentSearchQuery, dbItemCount);
+		if (nextPage.isEmpty()) {
+			hasMore = false;
+			isLoadingMore = false;
+			return;
+		}
+		int start = notificationList.size();
+		notificationList.addAll(nextPage);
+		dbItemCount += nextPage.size();
+		adapter.notifyItemRangeInserted(start, nextPage.size());
+		hasMore = nextPage.size() == PAGE_SIZE;
+		isLoadingMore = false;
 	}
 
 	private String resolveAppName(String packageName) {
@@ -353,6 +452,19 @@ public class HomeFragment extends Fragment {
 				long id = intent.getLongExtra("id", 0);
 				String timestamp = intent.getStringExtra("timestamp");
 
+				String query = currentSearchQuery;
+				if (!query.isEmpty()) {
+					String lowerTitle = title == null ? "" : title.toLowerCase();
+					String lowerText = text == null ? "" : text.toLowerCase();
+					String lowerQuery = query.toLowerCase();
+					if (!lowerTitle.contains(lowerQuery) && !lowerText.contains(lowerQuery)) {
+						return;
+					}
+				}
+				if (selectedPackage != null && !selectedPackage.equals(packageName)) {
+					return;
+				}
+
 				// Создаем объект модели для вывода на экран
 				NotificBD newNotif = new NotificBD(packageName, text, title, null, id);
 				newNotif.setTimestamp(timestamp);
@@ -365,6 +477,9 @@ public class HomeFragment extends Fragment {
 
 							// Добавляем элемент в самый верх Общей ленты
 							notificationList.add(0, newNotif);
+							if (id > 0) {
+								dbItemCount++;
+							}
 
 							// Запускаем красивую анимацию появления новой карточки
 							adapter.notifyItemInserted(0);

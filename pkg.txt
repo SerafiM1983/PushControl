@@ -1,0 +1,473 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        f1e5f72 com.serafimApp.pushcontrol/.MainActivity filter 52f8fc3
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+        6dfd040 com.serafimApp.pushcontrol/androidx.fragment.app.testing.EmptyFragmentActivity filter 3f5b79
+          Action: "android.intent.action.MAIN"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        16f00be com.serafimApp.pushcontrol/androidx.profileinstaller.ProfileInstallReceiver filter bd13635
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        16f00be com.serafimApp.pushcontrol/androidx.profileinstaller.ProfileInstallReceiver filter f71651f
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        16f00be com.serafimApp.pushcontrol/androidx.profileinstaller.ProfileInstallReceiver filter 511b06c
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        16f00be com.serafimApp.pushcontrol/androidx.profileinstaller.ProfileInstallReceiver filter 8966aca
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Service Resolver Table:
+  Schemes:
+      appmetrica:
+        46c00b1 com.serafimApp.pushcontrol/io.appmetrica.analytics.internal.AppMetricaService filter 4186996
+          Action: "io.appmetrica.analytics.IAppMetricaService"
+          Category: "android.intent.category.DEFAULT"
+          Scheme: "appmetrica"
+
+  Non-Data Actions:
+      android.service.notification.NotificationListenerService:
+        ed1343b com.serafimApp.pushcontrol/.NotificationControl.NotificationCatcherService filter d9f6758 permission android.permission.BIND_NOTIFICATION_LISTENER_SERVICE
+          Action: "android.service.notification.NotificationListenerService"
+
+Domain verification status:
+
+Permissions:
+  Permission [com.serafimApp.pushcontrol.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (2a1ea67):
+    sourcePackage=com.serafimApp.pushcontrol
+    uid=10529 gids=[] type=0 prot=signature
+    perm=PermissionInfo{2120a2a com.serafimApp.pushcontrol.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  com.serafimApp.pushcontrol/com.yandex.mobile.ads.core.initializer.MobileAdsInitializeProvider:
+    Provider{743501b com.serafimApp.pushcontrol/com.yandex.mobile.ads.core.initializer.MobileAdsInitializeProvider}
+  com.serafimApp.pushcontrol/com.yandex.mobile.ads.features.debugpanel.data.local.DebugPanelFileProvider:
+    Provider{9f385b8 com.serafimApp.pushcontrol/com.yandex.mobile.ads.features.debugpanel.data.local.DebugPanelFileProvider}
+  com.serafimApp.pushcontrol/io.appmetrica.analytics.internal.PreloadInfoContentProvider:
+    Provider{3be2f91 com.serafimApp.pushcontrol/io.appmetrica.analytics.internal.PreloadInfoContentProvider}
+  com.serafimApp.pushcontrol/androidx.startup.InitializationProvider:
+    Provider{59e9ef6 com.serafimApp.pushcontrol/androidx.startup.InitializationProvider}
+
+ContentProvider Authorities:
+  [com.serafimApp.pushcontrol.androidx-startup]:
+    Provider{59e9ef6 com.serafimApp.pushcontrol/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{7066014 com.serafimApp.pushcontrol}
+  [com.serafimApp.pushcontrol.appmetrica.preloadinfo.retail]:
+    Provider{3be2f91 com.serafimApp.pushcontrol/io.appmetrica.analytics.internal.PreloadInfoContentProvider}
+      applicationInfo=ApplicationInfo{27530bd com.serafimApp.pushcontrol}
+  [com.serafimApp.pushcontrol.monetization.ads.inspector.fileprovider]:
+    Provider{9f385b8 com.serafimApp.pushcontrol/com.yandex.mobile.ads.features.debugpanel.data.local.DebugPanelFileProvider}
+      applicationInfo=ApplicationInfo{fed86b2 com.serafimApp.pushcontrol}
+  [com.serafimApp.pushcontrol.MobileAdsInitializeProvider]:
+    Provider{743501b com.serafimApp.pushcontrol/com.yandex.mobile.ads.core.initializer.MobileAdsInitializeProvider}
+      applicationInfo=ApplicationInfo{6d8c603 com.serafimApp.pushcontrol}
+
+Key Set Manager:
+  [com.serafimApp.pushcontrol]
+      Signing KeySets: 233
+
+Packages:
+  Package [com.serafimApp.pushcontrol] (be1a793):
+    appId=10529
+    pccId=-1
+    pkg=Package{ed553d0 com.serafimApp.pushcontrol}
+    codePath=/data/app/~~qCS7zz_317FVKVpfLCoUdQ==/com.serafimApp.pushcontrol-hOsj0NNaFqxog6C2LMnZIA==
+    resourcePath=/data/app/~~qCS7zz_317FVKVpfLCoUdQ==/com.serafimApp.pushcontrol-hOsj0NNaFqxog6C2LMnZIA==
+    legacyNativeLibraryDir=/data/app/~~qCS7zz_317FVKVpfLCoUdQ==/com.serafimApp.pushcontrol-hOsj0NNaFqxog6C2LMnZIA==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=8 minSdk=26 targetSdk=36
+    minExtensionVersions=[]
+    versionName=1.1
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    queriesPackages=[org.telegram.messenger, com.whatsapp, ru.oneme.app, com.vkontakte.android, com.google.android.gm, com.android.vending]
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2026-08-27 12:08:14
+    lastUpdateTime=2026-08-27 12:08:46
+    installerPackageName=com.sec.android.app.samsungapps
+    installerPackageUid=10084
+    initiatingPackageName=com.sec.android.app.samsungapps
+    originatingPackageName=ru.vk.store
+    category=manifest: -1, override: -1, by user: -1
+    packageSource=0
+    appMetadataFilePath=/data/app/~~qCS7zz_317FVKVpfLCoUdQ==/com.serafimApp.pushcontrol-hOsj0NNaFqxog6C2LMnZIA==/app.metadata
+    appMetadataSource=2
+    signatures=PackageSignatures{33e3fc9 version:2, signatures:[c0c70942], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    componentsDeclared=15
+    declared permissions:
+      com.serafimApp.pushcontrol.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE
+      android.permission.POST_NOTIFICATIONS
+      android.permission.ACCESS_LOCAL_NETWORK
+      com.serafimApp.pushcontrol.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+      android.permission.INTERNET
+      android.permission.REORDER_TASKS
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.ACCESS_WIFI_STATE
+      com.google.android.gms.permission.AD_ID
+    install permissions:
+      com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE: granted=true
+      com.serafimApp.pushcontrol.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.REORDER_TASKS: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      com.google.android.gms.permission.AD_ID: granted=true
+    User 0: ceDataInode=533015 deDataInode=523715 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=4
+      dataDir=/data/user/0/com.serafimApp.pushcontrol
+      firstInstallTime=2026-08-10 19:34:19
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk
+      legacy overlay paths:
+        /product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk
+      lastDisabledCaller: com.sec.android.app.samsungapps
+      gids=[3003]
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_LOCAL_NETWORK: granted=true, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+      disabledComponents:
+        io.appmetrica.analytics.internal.PreloadInfoContentProvider
+    User 150: ceDataInode=0 deDataInode=0 pccCeDataInode=0 pccDeDataInode=0 installed=false hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=null
+      firstInstallTime=1970-01-01 07:00:00
+      uninstallReason=0
+      gids=[3003]
+      runtime permissions:
+        android.permission.ACCESS_LOCAL_NETWORK: granted=true, flags=[ REVOKE_WHEN_REQUESTED]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+    com.serafimApp.pushcontrol:
+      com.sec.android.app.samsungapps
+      com.google.android.gm
+      com.whatsapp
+      com.vkontakte.android
+      org.telegram.messenger
+      ru.oneme.app
+  queries via component:
+    com.localweather.radar.climate:
+      com.serafimApp.pushcontrol
+    com.pingsecure.client.app:
+      com.serafimApp.pushcontrol
+    com.google.android.as.oss:
+      com.serafimApp.pushcontrol
+    com.google.android.apps.photos:
+      com.serafimApp.pushcontrol
+    com.gigachat.app:
+      com.serafimApp.pushcontrol
+    com.google.android.apps.maps:
+      com.serafimApp.pushcontrol
+    com.yandex.browser:
+      com.serafimApp.pushcontrol
+    com.google.android.apps.youtube.music:
+      com.serafimApp.pushcontrol
+    com.microsoft.office.outlook:
+      com.serafimApp.pushcontrol
+    com.yandex.searchapp:
+      com.serafimApp.pushcontrol
+    com.whatsapp:
+      com.serafimApp.pushcontrol
+    ru.dublgis.dgismobile:
+      com.serafimApp.pushcontrol
+    ru.ozon.app.android:
+      com.serafimApp.pushcontrol
+    com.vkontakte.android:
+      com.serafimApp.pushcontrol
+    ru.yandex.yandexnavi:
+      com.serafimApp.pushcontrol
+    ru.vtb24.mobilebanking.android:
+      com.serafimApp.pushcontrol
+    ru.inetra.intercom:
+      com.serafimApp.pushcontrol
+    ru.energy:
+      com.serafimApp.pushcontrol
+    com.xiaomi.smarthome:
+      com.serafimApp.pushcontrol
+    ru.ok.android:
+      com.serafimApp.pushcontrol
+    com.samsung.android.mocca:
+      com.serafimApp.pushcontrol
+    ru.pyaterochka.app.browser:
+      com.serafimApp.pushcontrol
+    com.tgelec.setracker:
+      com.serafimApp.pushcontrol
+    ru.mts.mymts:
+      com.serafimApp.pushcontrol
+    ru.beeline.services:
+      com.serafimApp.pushcontrol
+    ru.nskes.paysphera:
+      com.serafimApp.pushcontrol
+    com.yandex.shedevrus:
+      com.serafimApp.pushcontrol
+    ru.yandex.taxi:
+      com.serafimApp.pushcontrol
+    ru.multibonus.program:
+      com.serafimApp.pushcontrol
+    ru.yandex.uber:
+      com.serafimApp.pushcontrol
+    com.icemobile.lenta.prod:
+      com.serafimApp.pushcontrol
+    ru.yandex.yandexmaps:
+      com.serafimApp.pushcontrol
+    com.multicastgames.butcher:
+      com.serafimApp.pushcontrol
+    com.yandex.iot:
+      com.serafimApp.pushcontrol
+    tool.audio.bassbooster.equalizer:
+      com.serafimApp.pushcontrol
+    com.snapchat.android:
+      com.serafimApp.pushcontrol
+    com.smarttkm.ludus:
+      com.serafimApp.pushcontrol
+    ru.rutube.app:
+      com.serafimApp.pushcontrol
+    ru.alfabank.mobile.android:
+      com.serafimApp.pushcontrol
+    com.zombie.idleminertycoon:
+      com.serafimApp.pushcontrol
+    com.apktools.app.decompile:
+      com.serafimApp.pushcontrol
+  queryable via interaction:
+    User 0:
+      [com.samsung.aasaservice,com.samsung.sait.sohservice,com.samsung.android.da.daagent,com.sec.sve,com.sec.facatfunction,com.wssyncmldm,com.sec.android.app.hwmoduletest,com.samsung.android.knox.pushmanager,com.sec.android.diagmonagent,com.android.keychain,com.samsung.android.skpm.agent,com.sec.epdg,com.sec.modem.settings,com.android.server.telecom,android,com.samsung.android.knox.attestation,com.sec.mhs.smarttethering,com.samsung.android.brightnessbackupservice,com.sec.android.app.servicemodeapp,com.samsung.android.photoremasterservice,com.samsung.android.providers.factory,com.samsung.sec.android.teegris.tui_service,com.sec.imslogger,com.samsung.android.app.omcagent,com.samsung.accessibility,com.sec.imsservice,com.samsung.android.messageguardsync,com.android.inputdevices,com.android.dynsystem,com.samsung.slsi.telephony.silentlogging,com.sec.app.RilErrorNotifier,com.sec.automation,com.sec.android.app.quicktool,com.samsung.euicc,com.samsung.oda.agent,com.samsung.SMT,com.samsung.android.smartface,com.android.location.fused,com.samsung.android.provider.filterprovider,com.sec.cpagent,com.sec.android.app.personalization,com.sem.factoryapp,com.sec.bcservice,com.sec.factory.camera,com.samsung.android.qmdservice,com.samsung.android.hdmapp,com.samsung.android.cameraxservice,com.samsung.android.emergency,com.samsung.android.app.esimkeystring,com.samsung.android.themecenter,com.samsung.android.motionphoto.app,com.sec.android.iaft,com.samsung.android.ese,com.samsung.android.fmm,com.sec.intc,com.samsung.android.bixby.wakeup,com.android.settings,com.samsung.android.vtcamerasettings,com.samsung.android.aircommandmanager,com.samsung.oda.service,com.android.localtransport,com.skms.android.agent,com.samsung.android.lool,com.samsung.android.knox.mpos,com.samsung.unifiedtp,com.sec.android.CcInfo,com.samsung.android.dqagent,com.samsung.android.stickercenter,com.samsung.android.svcagent,com.sec.android.app.SecSetupWizard,com.sec.android.app.parser,com.samsung.android.knox.zt.framework,com.samsung.gpuwatchapp,com.samsung.android.forest,com.sec.android.app.factorykeystring,com.sec.android.app.wlantest,com.samsung.android.vexfwk.service,com.sec.android.app.RilPhoneNumberService,com.samsung.android.mdecservice,com.samsung.android.bbc.bbcagent,com.samsung.android.biometrics.app.setting,com.sec.android.sdhms,com.sec.usbsettings,com.samsung.android.app.dressroom,com.sec.android.soagent,com.samsung.android.smartswitchassistant,com.android.providers.settings]:
+        com.serafimApp.pushcontrol
+      [com.android.systemui,com.samsung.android.app.routines,com.samsung.android.app.aodservice]:
+        com.serafimApp.pushcontrol
+      com.sec.android.app.launcher:
+        com.serafimApp.pushcontrol
+      com.samsung.android.honeyboard:
+        com.serafimApp.pushcontrol
+      [com.google.android.gsf,com.google.android.gms]:
+        com.serafimApp.pushcontrol
+      com.google.android.webview:
+        com.serafimApp.pushcontrol
+      com.google.android.ext.services:
+        com.serafimApp.pushcontrol
+      com.samsung.android.game.gamehome:
+        com.serafimApp.pushcontrol
+      com.yandex.searchapp:
+        com.serafimApp.pushcontrol
+      com.vkontakte.android:
+        com.serafimApp.pushcontrol
+      com.wakeup.howear:
+        com.serafimApp.pushcontrol
+      ru.oneme.app:
+        com.serafimApp.pushcontrol
+      com.serafimApp.pushcontrol:
+        [com.samsung.aasaservice,com.samsung.sait.sohservice,com.samsung.android.da.daagent,com.sec.sve,com.sec.facatfunction,com.wssyncmldm,com.sec.android.app.hwmoduletest,com.samsung.android.knox.pushmanager,com.sec.android.diagmonagent,com.android.keychain,com.samsung.android.skpm.agent,com.sec.epdg,com.sec.modem.settings,com.android.server.telecom,android,com.samsung.android.knox.attestation,com.sec.mhs.smarttethering,com.samsung.android.brightnessbackupservice,com.sec.android.app.servicemodeapp,com.samsung.android.photoremasterservice,com.samsung.android.providers.factory,com.samsung.sec.android.teegris.tui_service,com.sec.imslogger,com.samsung.android.app.omcagent,com.samsung.accessibility,com.sec.imsservice,com.samsung.android.messageguardsync,com.android.inputdevices,com.android.dynsystem,com.samsung.slsi.telephony.silentlogging,com.sec.app.RilErrorNotifier,com.sec.automation,com.sec.android.app.quicktool,com.samsung.euicc,com.samsung.oda.agent,com.samsung.SMT,com.samsung.android.smartface,com.android.location.fused,com.samsung.android.provider.filterprovider,com.sec.cpagent,com.sec.android.app.personalization,com.sem.factoryapp,com.sec.bcservice,com.sec.factory.camera,com.samsung.android.qmdservice,com.samsung.android.hdmapp,com.samsung.android.cameraxservice,com.samsung.android.emergency,com.samsung.android.app.esimkeystring,com.samsung.android.themecenter,com.samsung.android.motionphoto.app,com.sec.android.iaft,com.samsung.android.ese,com.samsung.android.fmm,com.sec.intc,com.samsung.android.bixby.wakeup,com.android.settings,com.samsung.android.vtcamerasettings,com.samsung.android.aircommandmanager,com.samsung.oda.service,com.android.localtransport,com.skms.android.agent,com.samsung.android.lool,com.samsung.android.knox.mpos,com.samsung.unifiedtp,com.sec.android.CcInfo,com.samsung.android.dqagent,com.samsung.android.stickercenter,com.samsung.android.svcagent,com.sec.android.app.SecSetupWizard,com.sec.android.app.parser,com.samsung.android.knox.zt.framework,com.samsung.gpuwatchapp,com.samsung.android.forest,com.sec.android.app.factorykeystring,com.sec.android.app.wlantest,com.samsung.android.vexfwk.service,com.sec.android.app.RilPhoneNumberService,com.samsung.android.mdecservice,com.samsung.android.bbc.bbcagent,com.samsung.android.biometrics.app.setting,com.sec.android.sdhms,com.sec.usbsettings,com.samsung.android.app.dressroom,com.sec.android.soagent,com.samsung.android.smartswitchassistant,com.android.providers.settings]
+        [com.android.systemui,com.samsung.android.app.routines,com.samsung.android.app.aodservice]
+        [com.android.providers.userdictionary,com.android.calllogbackup,com.android.providers.contactkeys,com.android.providers.blockednumber,com.samsung.android.providers.contacts]
+        com.sec.android.app.samsungapps
+        com.localweather.radar.climate
+        com.samsung.android.sm.devicesecurity
+        com.google.android.apps.messaging
+        com.android.vending
+        com.google.android.googlequicksearchbox
+        com.google.android.apps.photos
+        com.google.android.webview
+        com.google.android.gm
+        ru.mail.mailapp
+        com.samsung.android.voc
+        com.yandex.browser
+        com.sec.android.app.clockpackage
+        com.yandex.searchapp
+        com.whatsapp
+        ru.dublgis.dgismobile
+        ru.yandex.music
+        ru.ozon.app.android
+        com.vkontakte.android
+        ru.vk.store
+        org.telegram.messenger
+        ru.vtb.invest
+        com.google.android.apps.kids.familylink
+        ru.bristol.bristol_app
+        com.opera.browser
+        com.wakeup.howear
+        com.national.lottery
+        free.tube.premium.advanced.tuber
+        ru.starline.key
+        ru.oneme.app
+        ru.alfabank.mobile.android
+      [com.samsung.aasaservice,com.samsung.sait.sohservice,com.samsung.android.da.daagent,com.sec.sve,com.sec.facatfunction,com.wssyncmldm,com.sec.android.app.hwmoduletest,com.samsung.android.knox.pushmanager,com.sec.android.diagmonagent,com.android.keychain,com.samsung.android.skpm.agent,com.sec.epdg,com.sec.modem.settings,com.android.server.telecom,android,com.samsung.android.knox.attestation,com.sec.mhs.smarttethering,com.samsung.android.brightnessbackupservice,com.sec.android.app.servicemodeapp,com.samsung.android.photoremasterservice,com.samsung.android.providers.factory,com.samsung.sec.android.teegris.tui_service,com.sec.imslogger,com.samsung.android.app.omcagent,com.samsung.accessibility,com.sec.imsservice,com.samsung.android.messageguardsync,com.android.inputdevices,com.android.dynsystem,com.samsung.slsi.telephony.silentlogging,com.sec.app.RilErrorNotifier,com.sec.automation,com.sec.android.app.quicktool,com.samsung.euicc,com.samsung.oda.agent,com.samsung.SMT,com.samsung.android.smartface,com.android.location.fused,com.samsung.android.provider.filterprovider,com.sec.cpagent,com.sec.android.app.personalization,com.sem.factoryapp,com.sec.bcservice,com.sec.factory.camera,com.samsung.android.qmdservice,com.samsung.android.hdmapp,com.samsung.android.cameraxservice,com.samsung.android.emergency,com.samsung.android.app.esimkeystring,com.samsung.android.themecenter,com.samsung.android.motionphoto.app,com.sec.android.iaft,com.samsung.android.ese,com.samsung.android.fmm,com.sec.intc,com.samsung.android.bixby.wakeup,com.android.settings,com.samsung.android.vtcamerasettings,com.samsung.android.aircommandmanager,com.samsung.oda.service,com.android.localtransport,com.skms.android.agent,com.samsung.android.lool,com.samsung.android.knox.mpos,com.samsung.unifiedtp,com.sec.android.CcInfo,com.samsung.android.dqagent,com.samsung.android.stickercenter,com.samsung.android.svcagent,com.sec.android.app.SecSetupWizard,com.sec.android.app.parser,com.samsung.android.knox.zt.framework,com.samsung.gpuwatchapp,com.samsung.android.forest,com.sec.android.app.factorykeystring,com.sec.android.app.wlantest,com.samsung.android.vexfwk.service,com.sec.android.app.RilPhoneNumberService,com.samsung.android.mdecservice,com.samsung.android.bbc.bbcagent,com.samsung.android.biometrics.app.setting,com.sec.android.sdhms,com.sec.usbsettings,com.samsung.android.app.dressroom,com.sec.android.soagent,com.samsung.android.smartswitchassistant,com.android.providers.settings]:
+        com.serafimApp.pushcontrol
+    User 150:
+  queryable via uses-library:
+
+Dexopt state:
+  [com.serafimApp.pushcontrol]
+    path: /data/app/~~qCS7zz_317FVKVpfLCoUdQ==/com.serafimApp.pushcontrol-hOsj0NNaFqxog6C2LMnZIA==/base.apk
+      arm64: [status=speed-profile] [reason=profile-utilization] [primary-abi]
+        [location is /data/app/~~qCS7zz_317FVKVpfLCoUdQ==/com.serafimApp.pushcontrol-hOsj0NNaFqxog6C2LMnZIA==/oat/arm64/base.odex]
+        [image location is /data/app/~~qCS7zz_317FVKVpfLCoUdQ==/com.serafimApp.pushcontrol-hOsj0NNaFqxog6C2LMnZIA==/oat/arm64/base.art (required)]
+
+SPEG state:
+  Event #8: 28-12-2026 15:02:49.420 Success com.serafim.mycollectionofexamples took 2445 ms
+  Event #7: 21-09-2026 06:08:39.482 Success com.vitastudio.mahjong took 2464 ms
+  Event #6: 10-08-2026 19:34:23.350 Success com.serafimApp.pushcontrol took 2400 ms
+  Event #5: 05-08-2026 13:19:59.647 Success com.block.juggle took 2887 ms
+  Event #4: 04-08-2026 21:34:17.515 Success com.serafimApp.pushcontrol took 2372 ms
+  Event #3: 03-08-2026 20:15:25.266 Success com.serafimApp.pushcontrol took 2380 ms
+  Event #2: 23-03-2026 06:53:16.379 Success com.deepseek.chat took 2435 ms
+  Event #1: 23-03-2026 06:49:01.903 Success ru.stoloto.mobile took 2823 ms
+  Event #0: 06-11-2025 06:19:57.599 Success com.tripledot.solitaire took 2445 ms
+
+Profile utilization state:
+  Current state:
+    Version: 2.1.3
+    Start reason: boot-after-ota
+    Start time: Sun Dec 27 22:10:51 GMT+07:00 2026 ts=1798384251360
+    Finish time: Sun Dec 27 22:24:05 GMT+07:00 2026 ts=1798385045436
+    Took time 794sec
+    PU_StatusWatcher:
+      Initial thermal status: 2
+      Thermal status: 0
+      Screen off: true
+      Low battery: false
+    PU_DexoptTrigger:
+      Dexopt concurrency: 4
+      Dexopting: false
+      Hot apps list:
+        com.smarttkm.ludus, w=66, s=OPTIMIZED, optTimeMs=1798384904894, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=bg-dexopt, dex2oatTimeMs=20263, filter=speed-profile], [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=2721, filter=speed-profile], [primaryDex=false, reason=vdex, dex2oatTimeMs=0, filter=verify], [primaryDex=false, reason=vdex, dex2oatTimeMs=0, filter=verify]
+        ru.oneme.app, w=68, s=OPTIMIZED, optTimeMs=1798384903375, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=bg-dexopt, dex2oatTimeMs=22125, filter=speed-profile]
+        ru.ozon.app.android, w=72, s=OPTIMIZED, optTimeMs=1798384939925, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=bg-dexopt, dex2oatTimeMs=58516, filter=speed-profile]
+        com.samsung.android.dialer, w=113, s=OPTIMIZED, optTimeMs=1798384880824, cancelCount=0, dexopt=SKIPPED, [primaryDex=true, reason=boot-after-ota, dex2oatTimeMs=0, filter=speed-profile]
+        ru.mail.mailapp, w=124, s=OPTIMIZED, optTimeMs=1798384955570, cancelCount=0, dexopt=PERFORMED, [dex2oatTimeMs=74100, filter=speed-profile]
+        ru.starlinex.app, w=124, s=OPTIMIZED, optTimeMs=1798384941274, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=37404, filter=speed-profile]
+        ru.dublgis.dgismobile, w=127, s=OPTIMIZED, optTimeMs=1798384933161, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=27849, filter=speed-profile]
+        com.vkontakte.android, w=128, s=OPTIMIZED, optTimeMs=1798384995273, cancelCount=0, dexopt=PERFORMED, [dex2oatTimeMs=61525, filter=speed-profile]
+        ru.alfabank.mobile.android, w=130, s=OPTIMIZED, optTimeMs=1798384978837, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=bg-dexopt, dex2oatTimeMs=38107, filter=speed-profile]
+        ru.vk.store, w=131, s=OPTIMIZED, optTimeMs=1798384978811, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=bg-dexopt, dex2oatTimeMs=37087, filter=speed-profile]
+        com.samsung.android.game.gamehome, w=132, s=OPTIMIZED, optTimeMs=1798384975353, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=19273, filter=speed-profile]
+        ru.bristol.bristol_app, w=134, s=OPTIMIZED, optTimeMs=1798384990181, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=14373, filter=speed-profile]
+        com.sec.android.app.clockpackage, w=142, s=OPTIMIZED, optTimeMs=1798384992602, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=13294, filter=speed-profile]
+        ru.inetra.intercom, w=142, s=OPTIMIZED, optTimeMs=1798384996104, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=16858, filter=speed-profile]
+        com.yandex.searchapp, w=144, s=OPTIMIZED, optTimeMs=1798385028537, cancelCount=0, dexopt=PERFORMED, [dex2oatTimeMs=37712, filter=speed-profile]
+        free.tube.premium.advanced.tuber, w=147, s=OPTIMIZED, optTimeMs=1798384995304, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=bg-dexopt, dex2oatTimeMs=2226, filter=speed-profile], [primaryDex=true, reason=vdex-dm, dex2oatTimeMs=0, filter=verify]
+        ru.starline.key, w=154, s=OPTIMIZED, optTimeMs=1798384999139, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=3394, filter=speed-profile]
+        com.serafimApp.pushcontrol, w=157, s=OPTIMIZED, optTimeMs=1798385005115, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=9392, filter=speed-profile]
+        org.telegram.messenger, w=157, s=OPTIMIZED, optTimeMs=1798385009858, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=13315, filter=speed-profile]
+        com.opera.browser, w=160, s=OPTIMIZED, optTimeMs=1798385024099, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=bg-dexopt, dex2oatTimeMs=24446, filter=speed-profile]
+        com.whatsapp, w=160, s=OPTIMIZED, optTimeMs=1798385045434, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=bg-dexopt, dex2oatTimeMs=39515, filter=speed-profile]
+    PU_Storage:
+      Stored apps:
+        com.smarttkm.ludus 66
+        ru.oneme.app 68
+        ru.ozon.app.android 72
+        com.samsung.android.dialer 113
+        ru.mail.mailapp 124
+        ru.starlinex.app 124
+        ru.dublgis.dgismobile 127
+        com.vkontakte.android 128
+        ru.alfabank.mobile.android 130
+        ru.vk.store 131
+        com.samsung.android.game.gamehome 132
+        ru.bristol.bristol_app 134
+        com.sec.android.app.clockpackage 142
+        ru.inetra.intercom 142
+        com.yandex.searchapp 144
+        free.tube.premium.advanced.tuber 147
+        ru.starline.key 154
+        com.serafimApp.pushcontrol 157
+        org.telegram.messenger 157
+        com.opera.browser 160
+        com.whatsapp 160
+        com.sec.android.app.camera 169
+        com.electronnijgorod.novosibirsk 184
+        com.wakeup.howear 184
+        com.android.vending 186
+        com.sec.android.easyMover 193
+        com.google.android.apps.messaging 196
+        com.sec.android.app.shealth 197
+        com.localweather.radar.climate 205
+        com.samsung.android.samsungpass 205
+        com.google.android.googlequicksearchbox 207
+        com.samsung.android.calendar 207
+        com.google.android.apps.photos 210
+        com.google.android.gm 216
+        com.samsung.android.bixby.agent 216
+        com.samsung.android.app.contacts 219
+        com.samsung.android.app.watchmanager 220
+        com.android.settings 224
+        com.samsung.android.app.reminder 224
+        com.microsoft.skydrive 228
+        com.samsung.android.app.notes 228
+        com.google.android.apps.tachyon 246
+        com.android.stk 258
+        air.StrelkaSDFREE 264
+        com.microsoft.office.outlook 264
+        com.ovz.carscanner 264
+        com.samsung.android.app.find 264
+    Stored PU state:
+      Service:
+        Version: 2.1.3
+        Start reason: boot-after-ota
+        Start time: Sun Dec 27 22:10:51 GMT+07:00 2026 ts=1798384251360
+        Finish time: Sun Dec 27 22:24:05 GMT+07:00 2026 ts=1798385045436
+        Took time 794sec
+      Watcher:
+        Initial thermal status: 2
+        Thermal status: 0
+        Screen off: true
+        Low battery: false
+      Trigger:
+        Dexopt concurrency: 4
+        Dexopting: false
+        Hot apps list:
+          com.smarttkm.ludus, w=66, s=OPTIMIZED, optTimeMs=1798384904894, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=20263, filter=speed-profile], [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=2721, filter=speed-profile], [primaryDex=false, reason=vdex, dex2oatTimeMs=0, filter=verify], [primaryDex=false, reason=vdex, dex2oatTimeMs=0, filter=verify]
+          ru.oneme.app, w=68, s=OPTIMIZED, optTimeMs=1798384903375, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=22125, filter=speed-profile]
+          ru.ozon.app.android, w=72, s=OPTIMIZED, optTimeMs=1798384939925, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=58516, filter=speed-profile]
+          com.samsung.android.dialer, w=113, s=OPTIMIZED, optTimeMs=1798384880824, cancelCount=0, dexopt=SKIPPED, [primaryDex=true, reason=boot-after-ota, dex2oatTimeMs=0, filter=speed-profile]
+          ru.mail.mailapp, w=124, s=OPTIMIZED, optTimeMs=1798384955570, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=74100, filter=speed-profile]
+          ru.starlinex.app, w=124, s=OPTIMIZED, optTimeMs=1798384941274, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=37404, filter=speed-profile]
+          ru.dublgis.dgismobile, w=127, s=OPTIMIZED, optTimeMs=1798384933161, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=27849, filter=speed-profile]
+          com.vkontakte.android, w=128, s=OPTIMIZED, optTimeMs=1798384995273, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=61525, filter=speed-profile]
+          ru.alfabank.mobile.android, w=130, s=OPTIMIZED, optTimeMs=1798384978837, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=38107, filter=speed-profile]
+          ru.vk.store, w=131, s=OPTIMIZED, optTimeMs=1798384978811, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=37087, filter=speed-profile]
+          com.samsung.android.game.gamehome, w=132, s=OPTIMIZED, optTimeMs=1798384975353, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=19273, filter=speed-profile]
+          ru.bristol.bristol_app, w=134, s=OPTIMIZED, optTimeMs=1798384990181, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=14373, filter=speed-profile]
+          com.sec.android.app.clockpackage, w=142, s=OPTIMIZED, optTimeMs=1798384992602, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=13294, filter=speed-profile]
+          ru.inetra.intercom, w=142, s=OPTIMIZED, optTimeMs=1798384996104, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=16858, filter=speed-profile]
+          com.yandex.searchapp, w=144, s=OPTIMIZED, optTimeMs=1798385028537, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=37712, filter=speed-profile]
+          free.tube.premium.advanced.tuber, w=147, s=OPTIMIZED, optTimeMs=1798384995304, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=2226, filter=speed-profile], [primaryDex=true, reason=vdex-dm, dex2oatTimeMs=0, filter=verify]
+          ru.starline.key, w=154, s=OPTIMIZED, optTimeMs=1798384999139, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=3394, filter=speed-profile]
+          com.serafimApp.pushcontrol, w=157, s=OPTIMIZED, optTimeMs=1798385005115, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=9392, filter=speed-profile]
+          org.telegram.messenger, w=157, s=OPTIMIZED, optTimeMs=1798385009858, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=13315, filter=speed-profile]
+          com.opera.browser, w=160, s=OPTIMIZED, optTimeMs=1798385024099, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=24446, filter=speed-profile]
+          com.whatsapp, w=160, s=OPTIMIZED, optTimeMs=1798385045434, cancelCount=0, dexopt=PERFORMED, [primaryDex=true, reason=profile-utilization, dex2oatTimeMs=39515, filter=speed-profile]
+    Stored SCPM state:
+      packages-9a07:
+        [                                            ]
+      disable-2bb4:
+        [                                            ]
